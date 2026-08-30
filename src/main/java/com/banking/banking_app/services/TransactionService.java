@@ -1,5 +1,6 @@
 package com.banking.banking_app.services;
 
+import com.banking.banking_app.DTO.DailyTransactionStats;
 import com.banking.banking_app.models.AccountBanking;
 import com.banking.banking_app.models.Transaction;
 import com.banking.banking_app.repository.AccountBankingRepo;
@@ -8,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -16,9 +18,10 @@ public class TransactionService {
     private final TransactionRepo transactionRepo;
 
 
-    public TransactionService(AccountBankingRepo accountRepo, AccountBankingRepo accountSrcRepo , TransactionRepo transactionRepo) {
+    public TransactionService(AccountBankingRepo accountRepo,TransactionRepo transactionRepo ) {
         this.accountRepo = accountRepo;
         this.transactionRepo = transactionRepo;
+
     }
     public void depot(AccountBanking accountDes , BigDecimal amount){
         BigDecimal solde = accountDes.getSold();
@@ -90,4 +93,25 @@ public class TransactionService {
     public List<Transaction> getTransactionsByAccountId(Long accountId) {
         return transactionRepo.findAllByAccountId(accountId);
     }
+
+    @Transactional(readOnly = true)
+    public List<DailyTransactionStats> getDailyStats(int days) {
+        LocalDate startDate = LocalDate.now().minusDays(days - 1);
+        List<Object[]> rows = transactionRepo.findDailyStatsRaw(startDate);
+
+        return rows.stream()
+                .map(row -> new DailyTransactionStats(
+                        ((LocalDate) row[0]),
+                        ((Number) row[1]).longValue(),
+                        ((Number) row[2]).longValue(),
+                        ((Number) row[3]).longValue()
+                ))
+                .toList();
+    }
+
+    public void deleteTransactionsOfAccount(Long id){
+        transactionRepo.deleteAllInBatch(getTransactionsByAccountId(id));
+    }
+
+
 }

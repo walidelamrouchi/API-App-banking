@@ -1,9 +1,11 @@
 package com.banking.banking_app.services;
 
 import com.banking.banking_app.models.AccountBanking;
+import com.banking.banking_app.models.CardBanking;
 import com.banking.banking_app.repository.AccountBankingRepo;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -11,7 +13,8 @@ public class AccountBankingService {
 
     private final AccountBankingRepo accountBankingRepo;
 
-    public AccountBankingService(AccountBankingRepo accountBankingRepo) {
+
+    public AccountBankingService(AccountBankingRepo accountBankingRepo ) {
         this.accountBankingRepo = accountBankingRepo;
     }
 
@@ -46,5 +49,6 @@ public class AccountBankingService {
     public List<AccountBanking> searchAccounts(String keyword) {
         return accountBankingRepo.searchAccountBanking(keyword);
     }
+
 }
 

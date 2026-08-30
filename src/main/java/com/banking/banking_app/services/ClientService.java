@@ -1,10 +1,13 @@
 package com.banking.banking_app.services;
 
+import com.banking.banking_app.models.AccountBanking;
 import com.banking.banking_app.models.Client;
 import com.banking.banking_app.repository.ClientRepo;
+import com.banking.banking_app.repository.TransactionRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -12,6 +15,7 @@ public class ClientService {
 
     @Autowired
     ClientRepo clientRepo;
+
 
     public List<Client> getAllClients() {
         return clientRepo.findAll();
@@ -37,7 +41,8 @@ public class ClientService {
     }
 
     public void deleteClient(Long id) {
-         clientRepo.deleteById(id);
+
+        clientRepo.deleteById(id);
     }
 
     public List<Client> searchClient(String keyword) {

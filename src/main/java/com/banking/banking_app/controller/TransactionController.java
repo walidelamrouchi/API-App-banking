@@ -1,6 +1,7 @@
 package com.banking.banking_app.controller;
 
 
+import com.banking.banking_app.DTO.DailyTransactionStats;
 import com.banking.banking_app.models.Transaction;
 import com.banking.banking_app.services.TransactionService;
 import org.springframework.http.HttpStatus;
@@ -31,6 +32,11 @@ public class TransactionController {
     @GetMapping("/account/{accountId}")
     public ResponseEntity<List<Transaction>> getTransactionsByAccount(@PathVariable Long accountId) {
         return ResponseEntity.ok(transactionService.getTransactionsByAccountId(accountId));
+    }
+    @GetMapping("/stats/daily")
+    public ResponseEntity<List<DailyTransactionStats>> getDailyStats(
+            @RequestParam(defaultValue = "9") int days) {
+        return ResponseEntity.ok(transactionService.getDailyStats(days));
     }
 
 }

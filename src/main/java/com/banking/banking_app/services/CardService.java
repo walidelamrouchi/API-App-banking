@@ -47,4 +47,7 @@ public class CardService {
 
         return cardRepo.searchCards(keyword);
     }
+    public void deleteCardsOfAccount(Long id){
+        cardRepo.deleteAllInBatch(getCardsByAccountId(id));
+    }
 }
