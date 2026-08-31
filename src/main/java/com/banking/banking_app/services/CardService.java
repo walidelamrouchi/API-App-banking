@@ -1,8 +1,12 @@
 package com.banking.banking_app.services;
 
+import com.banking.banking_app.models.AccountBanking;
 import com.banking.banking_app.models.CardBanking;
+import com.banking.banking_app.models.Client;
+import com.banking.banking_app.repository.AccountBankingRepo;
 import com.banking.banking_app.repository.CardRepo;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.ResourceAccessException;
 
 import java.util.List;
 
@@ -10,9 +14,11 @@ import java.util.List;
 public class CardService {
 
     private final CardRepo cardRepo;
+    private  final AccountBankingRepo accountBankingRepo;
 
-    public CardService(CardRepo cardRepo) {
+    public CardService(CardRepo cardRepo , AccountBankingRepo accountBankingRepo) {
         this.cardRepo = cardRepo;
+        this.accountBankingRepo = accountBankingRepo;
     }
 
     public List<CardBanking> getAllCards() {
@@ -29,6 +35,8 @@ public class CardService {
     }
 
     public CardBanking createCard(CardBanking cardBanking) {
+        AccountBanking accountBanking1 = accountBankingRepo.findById(cardBanking.getAccountBanking().getId()).orElseThrow(() -> new ResourceAccessException("account not found"));
+        cardBanking.setAccountBanking(accountBanking1);
         return cardRepo.save(cardBanking);
     }
 

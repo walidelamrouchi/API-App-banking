@@ -2,8 +2,11 @@ package com.banking.banking_app.services;
 
 import com.banking.banking_app.models.AccountBanking;
 import com.banking.banking_app.models.CardBanking;
+import com.banking.banking_app.models.Client;
 import com.banking.banking_app.repository.AccountBankingRepo;
+import com.banking.banking_app.repository.ClientRepo;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.ResourceAccessException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,10 +15,13 @@ import java.util.List;
 public class AccountBankingService {
 
     private final AccountBankingRepo accountBankingRepo;
+    private final ClientRepo clientRepo;
 
 
-    public AccountBankingService(AccountBankingRepo accountBankingRepo ) {
+    public AccountBankingService(AccountBankingRepo accountBankingRepo , ClientRepo clientRepo ) {
         this.accountBankingRepo = accountBankingRepo;
+        this.clientRepo = clientRepo;
+
     }
 
     public List<AccountBanking> getAllAccounts() {
@@ -31,6 +37,8 @@ public class AccountBankingService {
     }
 
     public AccountBanking createAccount(AccountBanking accountBanking) {
+        Client client = clientRepo.findById(accountBanking.getClient().getId()).orElseThrow(() -> new ResourceAccessException("client not found"));
+        accountBanking.setClient(client);
         return accountBankingRepo.save(accountBanking);
     }
 
